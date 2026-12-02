@@ -1,0 +1,5 @@
+# boot: run by the runtime as it starts, a line a command: the activations only
+protocol/activate . info
+protocol/activate . runtime
+protocol/activate . service
+protocol/activate . crud

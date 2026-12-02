@@ -1,14 +1,18 @@
 {
   "name": "base-package-crud",
-  "description": "Package: the crud protocol, the generic actions on an mrepo's data: its nodes created, read and deleted by URI.",
+  "description": "Package: the crud protocol, the generic actions on an mrepo's data: data change records created, read and deleted by URI, in a topic that exists.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "main": "main.js",
   "modules": [
     "pear-full-square/mrepo-base-crud",
+    "pear-full-square/mrepo-base-runtime",
     "pear-full-square/mrepo-base-info",
     "pear-full-square/pkgm-base-check"
+  ],
+  "principal": [
+    "pear-full-square/mrepo-base-crud"
   ],
   "template": {
     "repository": "haiccing/base-docs-package",

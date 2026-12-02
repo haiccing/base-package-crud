@@ -1,7 +1,7 @@
 {
   "name": "mrepo-base-crud",
   "version": "0.1.0",
-  "description": "Module: the mrepo crud protocol, an mrepo's nodes created, read and deleted by URI.",
+  "description": "Module: the mrepo crud protocol, data change records created, read and deleted by URI, in a topic that exists.",
   "type": "module",
   "main": "index.js",
   "scripts": {

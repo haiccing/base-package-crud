@@ -1,0 +1,11 @@
+{
+  "mode": "replicated",
+  "description": "The packages this mrepo is made of, in deploy order: the runtime, the info protocol, the protocol protocol, the service protocol, the crud protocol last (deployed as the target: the runtime package's mrepo, crud added).",
+  "packages": [
+    "haiccing/base-package-runtime",
+    "haiccing/base-package-info",
+    "haiccing/base-package-protocol",
+    "haiccing/base-package-service",
+    "haiccing/base-package-crud"
+  ]
+}

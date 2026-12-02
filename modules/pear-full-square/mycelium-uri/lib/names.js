@@ -3,7 +3,7 @@
 // arguments, external files); inside, names are valid.
 //
 // A name is a URI segment without extensions: lowercase a-z, 0-9, words
-// joined by single '-' (`node-1`, `hosts`). Names of swarms, nodes,
+// joined by single '-' (`peer-1`, `hosts`). Names of swarms, peers,
 // resources, repositories and requests are names.
 //
 // A data name is the name of a property in a record, a value or a header:
@@ -50,8 +50,10 @@ export function dataNameOf (segment) {
 // Hidden names (base-docs-package, mrepo/main: "a name starting with a dot
 // is no URI's"): what a container keeps beside its data, its own. Hidden
 // by the name's rule, none singled out; the ones there are, in one place:
-// a layer's config, a node's document, a node's shortcuts.
-export const HIDDEN = ['.layer.json', '.node.json', '.shortcuts.json', '.lock', '.pointer.json']
+// a layer's config, the empty file that keeps a position's folder in git,
+// a streaming folder's lock, a consumer's pointer (a shortcut and a node's
+// kind are structure, in the avro layer; a node's data its topic's records).
+export const HIDDEN = ['.layer.json', '.keep', '.lock', '.pointer.json']
 
 export function isHidden (s) {
   return typeof s === 'string' && s.startsWith('.')

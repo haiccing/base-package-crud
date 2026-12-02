@@ -1,36 +1,28 @@
 # delete
 
-Makes sure the nodes a URI selects are gone, and answers with what was removed.
+Adds a tombstone to the topic a URI names: a data change record with no value.
 
-A node that still has children is removed only with `recurse`, and then
-with everything below it. A node that is not there selects nothing: the
-request succeeds with an empty array.
+The topic is found as `create` finds it; the tombstone is put as
+`create` puts a record, of the topic's type. The topic, its history and
+its structure stay; read back, the tombstone is said as none. A repeat
+adds another.
 
 ## Signature
 
-`remove(exec, { uri, args })`: requested as `crud/delete <URI>
-[recurse]`. Exported as `remove`, mounted as the action `delete`.
-
-## Arguments
-
-1. `recurse`, optional: the node's children go with it.
+`remove(exec, { uri })`: requested as `crud/delete <URI>`. Exported as
+`remove`, mounted as the action `delete`.
 
 ## Returns
 
-An array, each node as it was, with `"outcome": "deleted"`.
+What it added, in words:
+
+```
+Deleted at main/notes: a tombstone added, notes/*[@offset=1796202977584].
+```
+
+A URI that selects no topic's records: nothing added, said, as
+`create`'s.
 
 ## Errors
 
-- No target, the layer itself: `missing argument: target`.
-- A node with children, without `recurse`: refused, saying how. Nothing
-  of the selection is removed then.
-- An argument other than `recurse`.
-- A URI that runs through a shortcut.
-- A URI that selects a value inside a document, or the layer itself:
-  nodes are removed, nothing else.
-
-## Design
-
-Deleting a shortcut deletes the link, its node and its list of sources,
-not the mrepo it leads to: that one is torn down with `boot/teardown`.
-Everything is one change to this mrepo, undone with it.
+None of its own (happy path): what fails, fails the request.

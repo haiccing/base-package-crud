@@ -1,11 +1,15 @@
 # create
 
-Makes sure a node exists, with every node above it, and says for each what happened.
+Adds a data change record to the topic a URI names, its value the input resolved to the topic's type.
 
-The whole path is created, not only the last name: a missing parent is
-made with an empty document. A node that is there already is left as it
-is, also when another value is given: changing a document is an update,
-which there is not.
+The topic is found by its records' request (`<URI>/*`, `exec.xpath`):
+its position and its variant, a record type (`<type>/record`). The type
+`<type>` is requested of the schema registry where it is not held
+(`exec.runtime.requestTypes`); the input is resolved to it
+(`mycelium-avro`, `resolved`): what it does not name dropped, what is
+missing given its default. The record (`mycelium-topic-folder`, `next`),
+its topic `/main/notes`, is put where the topic stores it
+(`main/notes/<offset>.json`).
 
 ## Signature
 
@@ -13,24 +17,22 @@ which there is not.
 
 ## Arguments
 
-1. The node's document, optional: JSON text. None: `{}`.
+1. The value, JSON text.
 
 ## Returns
 
-An array, a node for each name of the path, the topmost first:
+What it added, in words, its value attached as stored, under its
+address and by its type:
 
 ```
-[{ "uri": ["main", "swarms"], "value": {}, "children": ["swarm-1"], "outcome": "there" },
- { "uri": ["main", "swarms/swarm-1"], "value": {"size": 3}, "children": [], "outcome": "created" }]
+Added to main/notes: notes/*[@offset=1796202977583], a haiccing/test-notes/note.
 ```
 
-`outcome` is `created` or `there`. The URI is in the internal format, its
-segments: the request's prefix, then the node's own.
+A URI that selects no topic's records (no record variant there):
+nothing added, said: `No topic at main/x: nothing added.`
 
 ## Errors
 
-- No target, the layer itself: `missing argument: target`.
-- A selection: a `*` or a filter names no node to create.
-- A name that is not a plain name: no extension, no capital.
-- A value that is not JSON.
-- A URI that runs through a shortcut.
+None of its own (happy path): what fails, fails the request, its
+message the error's (a value that is not JSON, JSON's; one that does
+not resolve to the topic's type, AVRO's).
