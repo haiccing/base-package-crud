@@ -1,64 +1,41 @@
 # read
 
-Reads the nodes a URI selects: each with its document and the names of its children.
+Reads what a URI selects: a record's data attached by its type, a tombstone said as none.
 
-A URI names one node, or selects: it is a query (`xpath`, the docs mrepo's
-keyword, says what of XPath is built). A `*` selects every child; a filter keeps the
-nodes whose document it holds for: `swarms/*[state='started']`,
-`swarms/*[size>2 and owner/name='ann']/nodes/*`. A leaf in a filter is a
-key of the node's document, in its URI form: `publicKey` is written
-`public-key`. Nothing there selects nothing: an empty
-array, not an error.
-
-## Logical and physical
-
-A topic is read as its records, the latest first, each under its
-address (`done/*[@offset=<offset>]`), nothing of how it is stored in
-the answer: the reading when nothing is said.
-`--flags physical` reads the layer as it is stored (`mrepo-base-xpath`,
-`query`). The flag is the one way to switch. A layer that is a plain tree reads
-the same either way.
+The URI is the query, made into its `XPathRequest` (`exec.xpath`,
+`mrepo-base-xpath`), fixed at the topic's latest offset and read to its
+end: no limit. Read logically, the reading when nothing is said: a topic
+as its records, the latest first, each at its address
+(`notes/*[@offset=<offset>]`); bounds on `@offset` the selection
+(`notes/*[@offset>=<offset>]`); a query says where, never how many.
+`--flags physical` reads as stored, in the tree's order
+(`notes/<offset>.json`).
 
 ## Signature
 
-`read(exec, { uri })`: requested as `crud/read <URI>`.
+`read(exec, { uri, flags })`: requested as `crud/read <URI>`.
 
 ## Returns
 
-An array of nodes:
+How many and where, then a line each, in words:
 
 ```
-[{ "uri": ["main", "swarms"], "value": {}, "children": ["swarm-1"] }]
+2 at main/notes/*:
+notes/*[@offset=1796202977584]: none, deleted
+notes/*[@offset=1796202977583]: a haiccing/test-notes/note
 ```
 
-- `uri`: in the internal format, its segments.
-- `children`: by name only; `crud/read swarms/*` reads them.
-- `shortcuts`: only at a node that is a link: the mrepos its data comes
-  from, `[{ "mrepo": "local/host" }]`.
-
-The layer itself, `.` from outside, is a node: its document `{}` when it
-has none.
-
-A URI that goes on inside a node's document selects the value there:
-`crud/read swarms/swarm-1/owner/name` gives `[{ "uri": [...], "value":
-"ann" }]`.
-
-A file is its own document, JSON or its text: `{ "uri": [...],
-"value": ... }`. So the records of another layer are read:
-`crud/read done/* --flags layer=request`. A folder without a document
-is not among them, nor a layer's own config (`.layer.json` at its root).
-
-A binary record, AVRO in its single-object encoding (`.avro`), is
-decoded by the install's registry (`mycelium-value-avro`, its folder
-beside the packages in the store the mrepo's packages manifest names),
-every level in its place, as each was written: the record, its value,
-what that carries (`unfold`); bytes that are no level of it as base64
-text. A fingerprint the registry does not know is an error. A filter
-reads JSON documents only.
+- A data change record: its value attached, named by its address, typed
+  by its record's `valueType`.
+- A tombstone: `none, deleted`; nothing attached.
+- A file that is no record: its content, in the line. A value inside a
+  document: it, in the line. A folder or a node, resolved (the topic's
+  own position, `notes`, among them: its folder): no record to read,
+  its kind and its variant where it has one said.
+- Nothing there: `Nothing at <URI>.`
 
 ## Errors
 
-- A query that does not read.
-- A URI that runs through a shortcut, a filter on one too: what is below
-  one, and its document, is read in the mrepo it leads to, with a `haicc`
-  at it.
+None of its own (happy path): what the query refuses fails the request
+(`mrepo-base-xpath`, `query`). A query that selects nothing is no
+error: `Nothing at <URI>.`

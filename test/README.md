@@ -1,10 +1,11 @@
 # test/
 
-The crud package's tests: one of its own, `mounted`, and the generic ones, a folder each.
+The crud package's tests: two of its own, `mounted` and `deployed`, and the generic ones, a folder each.
 
 ## Links
 
 - [mounted](mounted/)
+- [deployed](deployed/)
 - [info](info/)
 - [code](code/)
 - [mrepo](mrepo/)
@@ -17,6 +18,6 @@ The crud package's tests: one of its own, `mounted`, and the generic ones, a fol
 
 | set | tests |
 |---|---|
-| `validate` | `mounted`, `info`, `code`, `mrepo`, `package` |
+| `validate` | `mounted`, `deployed`, `info`, `code`, `mrepo`, `package` |
 | `validate-in-situ` | `info-in-situ`, `mrepo-in-situ`: run in a running mrepo with `runtime run` |
-| `full` | `mounted`, `info`, `code`, `mrepo`, `package`, `modules` |
+| `full` | `mounted`, `deployed`, `info`, `code`, `mrepo`, `package`, `modules` |

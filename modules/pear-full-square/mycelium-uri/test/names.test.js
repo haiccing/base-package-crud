@@ -2,9 +2,9 @@ import test from 'brittle'
 import { isName, validateName, isDataName, validateDataName, uriFormOf, dataNameOf, isHidden, HIDDEN, isSegment } from '../index.js'
 
 test('names: lowercase words joined by single hyphens', (t) => {
-  for (const s of ['hosts', 'node-1', '0-probes', 'remote-1', 'a1-b2']) t.ok(isName(s), s)
+  for (const s of ['hosts', 'peer-1', '0-probes', 'remote-1', 'a1-b2']) t.ok(isName(s), s)
   for (const s of ['', 'Node', 'a_b', '-a', 'a-', 'a--b', 'a.b', 'a b', null, 7]) t.ok(!isName(s), String(s))
-  t.is(validateName('node-1'), 'node-1')
+  t.is(validateName('peer-1'), 'peer-1')
   t.exception(() => validateName('Not-Valid', 'node name'), /not a node name: Not-Valid/)
 })
 
@@ -24,7 +24,7 @@ test('a data name and its URI form, exact both ways', (t) => {
 
 test('hidden names: a name starting with a dot is no URI\'s; the ones there are, in one place', (t) => {
   for (const s of HIDDEN) { t.ok(isHidden(s), s); t.absent(isSegment(s), `${s}: no URI names it`) }
-  t.alike(HIDDEN, ['.layer.json', '.node.json', '.shortcuts.json', '.lock', '.pointer.json'], 'a layer\'s config, a node\'s document, a node\'s shortcuts, a streaming folder\'s lock, a consumer\'s pointer')
+  t.alike(HIDDEN, ['.layer.json', '.keep', '.lock', '.pointer.json'], 'a layer\'s config, what keeps a position\'s folder in git, a streaming folder\'s lock, a consumer\'s pointer (a shortcut, a node\'s kind: structure, in the avro layer)')
   for (const s of ['layer.json', 'node.json', 'service.json', 'hooks', '1763893000123.json']) { t.absent(isHidden(s), s); t.ok(isSegment(s), `${s}: a URI\'s name, data`) }
   t.absent(isHidden(null))
 })

@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-crud",
-  "content": "5c27a0c31db20a94dc9cfe3bb1493370881b5778776891d77bfe372ee8af09b0",
+  "content": "7143231196cbd7e9b4748fe0eaba4914f112ada8e373bda3e96b80cca6ee6905",
   "bare": "v1.36.0",
-  "date": "2026-11-25T08:55:40.869Z",
+  "date": "2026-12-02T12:09:03.486Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -10,12 +10,25 @@
       "unit": "/test/mounted",
       "ok": true,
       "tests": {
-        "passed": 5,
-        "total": 5
+        "passed": 4,
+        "total": 4
       },
       "asserts": {
-        "passed": 49,
-        "total": 49
+        "passed": 27,
+        "total": 27
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/deployed",
+      "ok": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "asserts": {
+        "passed": 13,
+        "total": 13
       },
       "failures": []
     },
@@ -75,12 +88,25 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-crud",
       "ok": true,
       "tests": {
-        "passed": 10,
-        "total": 10
+        "passed": 3,
+        "total": 3
       },
       "asserts": {
-        "passed": 87,
-        "total": 87
+        "passed": 21,
+        "total": 21
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/mrepo-base-execute",
+      "ok": true,
+      "tests": {
+        "passed": 14,
+        "total": 14
+      },
+      "asserts": {
+        "passed": 97,
+        "total": 97
       },
       "failures": []
     },
@@ -101,12 +127,25 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-request",
       "ok": true,
       "tests": {
-        "passed": 22,
-        "total": 22
+        "passed": 42,
+        "total": 42
       },
       "asserts": {
-        "passed": 263,
-        "total": 263
+        "passed": 368,
+        "total": 368
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/mrepo-base-runtime",
+      "ok": true,
+      "tests": {
+        "passed": 14,
+        "total": 14
+      },
+      "asserts": {
+        "passed": 82,
+        "total": 82
       },
       "failures": []
     },
@@ -114,12 +153,25 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-xpath",
       "ok": true,
       "tests": {
-        "passed": 9,
-        "total": 9
+        "passed": 12,
+        "total": 12
       },
       "asserts": {
-        "passed": 97,
-        "total": 97
+        "passed": 124,
+        "total": 124
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/mycelium-avro",
+      "ok": true,
+      "tests": {
+        "passed": 12,
+        "total": 12
+      },
+      "asserts": {
+        "passed": 91,
+        "total": 91
       },
       "failures": []
     },
@@ -127,12 +179,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-container-document",
       "ok": true,
       "tests": {
-        "passed": 6,
-        "total": 6
+        "passed": 1,
+        "total": 1
       },
       "asserts": {
-        "passed": 42,
-        "total": 42
+        "passed": 8,
+        "total": 8
       },
       "failures": []
     },
@@ -144,8 +196,21 @@
         "total": 144
       },
       "asserts": {
-        "passed": 777,
-        "total": 777
+        "passed": 804,
+        "total": 804
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/mycelium-topic-folder",
+      "ok": true,
+      "tests": {
+        "passed": 10,
+        "total": 10
+      },
+      "asserts": {
+        "passed": 54,
+        "total": 54
       },
       "failures": []
     },
@@ -157,21 +222,21 @@
         "total": 22
       },
       "asserts": {
-        "passed": 217,
-        "total": 217
+        "passed": 215,
+        "total": 215
       },
       "failures": []
     },
     {
-      "unit": "/test/modules/pear-full-square/mycelium-value-avro",
+      "unit": "/test/modules/pear-full-square/mycelium-value",
       "ok": true,
       "tests": {
-        "passed": 8,
-        "total": 8
+        "passed": 3,
+        "total": 3
       },
       "asserts": {
-        "passed": 57,
-        "total": 57
+        "passed": 16,
+        "total": 16
       },
       "failures": []
     },
@@ -192,12 +257,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-xpath",
       "ok": true,
       "tests": {
-        "passed": 22,
-        "total": 22
+        "passed": 25,
+        "total": 25
       },
       "asserts": {
-        "passed": 152,
-        "total": 152
+        "passed": 170,
+        "total": 170
       },
       "failures": []
     },
@@ -205,12 +270,51 @@
       "unit": "/test/modules/pear-full-square/mycelium-xpath-physical",
       "ok": true,
       "tests": {
-        "passed": 12,
-        "total": 12
+        "passed": 15,
+        "total": 15
       },
       "asserts": {
-        "passed": 91,
-        "total": 91
+        "passed": 107,
+        "total": 107
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/p2p-mrepo",
+      "ok": true,
+      "tests": {
+        "passed": 34,
+        "total": 34
+      },
+      "asserts": {
+        "passed": 176,
+        "total": 176
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/p2p-replicate",
+      "ok": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "asserts": {
+        "passed": 10,
+        "total": 10
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/p2p-store",
+      "ok": true,
+      "tests": {
+        "passed": 5,
+        "total": 5
+      },
+      "asserts": {
+        "passed": 20,
+        "total": 20
       },
       "failures": []
     },
@@ -218,12 +322,12 @@
       "unit": "/test/modules/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
-        "passed": 26,
-        "total": 26
+        "passed": 29,
+        "total": 29
       },
       "asserts": {
-        "passed": 90,
-        "total": 90
+        "passed": 110,
+        "total": 110
       },
       "failures": []
     }

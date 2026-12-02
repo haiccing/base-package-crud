@@ -1,0 +1,12 @@
+# step: a note added: its value resolved to the topic's type, a default given
+. crud/create notes '{"text":"buy milk"}'
+# expect: Added to main/notes
+# step: read back: each record by its address, its data attached
+. crud/read notes/*
+# expect: 1 at main/notes/*:
+# step: deleted: a tombstone added
+. crud/delete notes
+# expect: a tombstone added
+# step: read back: the latest none
+. crud/read notes/*
+# expect: none, deleted
