@@ -3,10 +3,10 @@
 The crud package's part of an mrepo's structure: its list and its runtime config.
 
 - **Its packages** (`packages/.layer.json`): the runtime package's
-  ring (runtime, info, protocol, service), this package last: an mrepo
+  ring (runtime, info, help, haici, protocol, service), this package last: an mrepo
   that comes up whole, crud active in it.
-- **Its hooks** (`runtime/hooks/`): at `boot`, `info`, `runtime`,
-  `service` and `crud` activated; at `commission`, its service
+- **Its hooks** (`runtime/hooks/`): at `boot`, `haici`, `help`,
+  `info`, `runtime`, `service` and `crud` activated; at `commission`, its service
   initialised and started; at `initialise`, its info extracted.
 - **No topic of its own**: the package that defines the mrepo lays
   the topics crud adds to.

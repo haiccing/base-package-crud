@@ -23,6 +23,8 @@ tombstone. There is no update.
 
 - [base-package-runtime](../base-package-runtime/)
 - [base-package-info](../base-package-info/)
+- [base-package-help](../base-package-help/)
+- [base-package-haici](../base-package-haici/)
 - [base-package-protocol](../base-package-protocol/)
 - [base-package-service](../base-package-service/)
 
@@ -55,7 +57,7 @@ Built with this step, crud out of the parked list:
 - **Tested where it runs, on structure deployed** (the human, 2026-12-02: "structure is deployed at the moment and crud can be tested, then we get all the other components back"): structure
   comes with a deploy, laid by the package that defines the mrepo. Crud
   is given its list as the runtime package's ring is made, crud added
-  (the runtime, info, protocol, service, crud: it comes up whole, its
+  (the runtime, info, help, haici, protocol, service, crud: it comes up whole, its
   commission run); its `deployed` test, as the runtime package's, makes
   an install, deploys an mrepo from crud's list with a test package
   that lays one topic and its type (a fixture: nothing laid in crud's
